@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:#EDEBE8;font-family:'Noto Sans JP',sans-serif;}
+a{color:#FF4300;text-decoration:none;}
+a:hover{color:#CC3600;}
+details summary::-webkit-details-marker{display:none;}
+</style>
+</helmet>
+
+<div style="position:fixed;top:0;left:0;right:0;height:56px;background:#111111;display:flex;align-items:center;justify-content:center;gap:10px;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)">
+  <button onClick="{{ setSp }}" style="{{ spBtnStyle }}">SP版</button>
+  <button onClick="{{ setPc }}" style="{{ pcBtnStyle }}">PC版</button>
+</div>
+<div style="height:56px"></div>
+
+<sc-if value="{{ isSp }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="SP" style="background:#EDEBE8;padding:40px 0 80px;display:flex;justify-content:center">
+<div style="width:430px;max-width:100%;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.15);position:relative;padding-bottom:76px">
+
+  <section style="position:relative;height:640px;overflow:hidden;background:#1a1a1a">
+    <img src="uploads/01-fv-sp.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 10%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.05) 100%)"></div>
+    <div style="position:absolute;top:24px;left:24px;color:#fff;font-weight:900;font-size:20px;letter-spacing:.06em">KICK<span style="color:#FF4300">KNOCK</span></div>
+    <div style="position:absolute;bottom:28px;left:24px;right:24px;color:#fff">
+      <div style="display:inline-block;background:#FF4300;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:2px;margin-bottom:14px">KICKBOXING GYM</div>
+      <h1 style="margin:0 0 14px;font-size:34px;line-height:1.35;font-weight:900;text-wrap:pretty">趣味以上、<br>プロ未満の<br>あなたへ。</h1>
+      <p style="margin:0 0 24px;font-size:14px;line-height:1.8;color:#ddd">競技者じゃなくても、本気で強くなりたい人のためのキックボクシングジム。</p>
+      <a href="#cta" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#FF4300;color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:4px">無料体験を予約する →</a>
+    </div>
+  </section>
+
+  <section data-screen-label="SP-共感" style="padding:64px 24px;background:#111111;color:#fff">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">こんな悩み、ありませんか？</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;line-height:1.5;text-wrap:pretty">「本気でやりたい」のに、<br>ちょうどいい場所がない。</h2>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <sc-for list="{{ painPoints }}" as="p" hint-placeholder-count="4">
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:18px;background:#1c1c1c;border-radius:2px">
+          <div style="width:8px;height:8px;border-radius:50%;background:#FF4300;margin-top:8px;flex-shrink:0"></div>
+          <p style="margin:0;font-size:15px;line-height:1.7;color:#e6e6e6">{{ p }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="SP-理由" style="padding:64px 24px;background:#fff">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">WHY KICK KNOCK</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;color:#111">選ばれる3つの理由</h2>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+        <div style="border:1px solid #eee;border-radius:4px;overflow:hidden">
+          <img src="{{ r.photo }}" style="width:100%;height:180px;object-fit:cover;display:block" alt="">
+          <div style="padding:20px">
+            <div style="font-size:32px;font-weight:900;color:#FF4300;line-height:1;margin-bottom:8px">{{ r.n }}</div>
+            <h3 style="margin:0 0 10px;font-size:17px;font-weight:800;color:#111;line-height:1.5">{{ r.title }}</h3>
+            <p style="margin:0;font-size:14px;line-height:1.8;color:#555">{{ r.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="SP-会員タイプ" style="padding:64px 24px;background:#F7F6F5">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">MEMBERS</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;color:#111">こんな方が通っています</h2>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <sc-for list="{{ memberTypes }}" as="m" hint-placeholder-count="3">
+        <div style="background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06)">
+          <img src="{{ m.photo }}" style="width:100%;height:160px;object-fit:cover;object-position:{{ m.photoPosition }};display:block" alt="">
+          <div style="padding:20px">
+            <div style="display:inline-block;background:#111;color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:2px;margin-bottom:10px">{{ m.tag }}</div>
+            <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#111">{{ m.title }}</h3>
+            <p style="margin:0;font-size:14px;line-height:1.8;color:#555">{{ m.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="SP-体験の流れ" style="padding:64px 24px;background:#111;color:#fff">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">FLOW</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900">体験当日の流れ</h2>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+        <div style="display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #2a2a2a">
+          <div style="font-size:22px;font-weight:900;color:#FF4300;width:36px;flex-shrink:0">{{ s.n }}</div>
+          <div>
+            <h3 style="margin:0 0 6px;font-size:15px;font-weight:800">{{ s.title }}</h3>
+            <p style="margin:0;font-size:13px;line-height:1.7;color:#bbb">{{ s.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="pricing-sp" data-screen-label="SP-料金" style="padding:64px 24px;background:#fff">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">PRICE</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;color:#111">料金プラン</h2>
+    <div style="border:2px solid #111;border-radius:4px;padding:32px 24px;text-align:center">
+      <p style="margin:0 0 12px;font-size:14px;font-weight:800;color:#111">月額会員（通い放題）</p>
+      <p style="margin:0 0 4px"><span style="font-size:44px;font-weight:900;color:#FF4300">¥15,000</span><span style="font-size:14px;color:#111;font-weight:700"> / 月（税込）</span></p>
+      <p style="margin:0 0 24px;font-size:12px;color:#888">回数制限なし・レンタルウェア＆グローブ無料</p>
+      <div style="height:1px;background:#eee;margin:0 0 24px"></div>
+      <ul style="list-style:none;margin:0 0 28px;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px">
+        <li style="font-size:14px;color:#333;display:flex;gap:8px"><span style="color:#FF4300;font-weight:900">✓</span>営業時間内いつでも通い放題</li>
+        <li style="font-size:14px;color:#333;display:flex;gap:8px"><span style="color:#FF4300;font-weight:900">✓</span>レベル別クラス受講OK</li>
+        <li style="font-size:14px;color:#333;display:flex;gap:8px"><span style="color:#FF4300;font-weight:900">✓</span>ウェア・グローブ無料レンタル</li>
+      </ul>
+      <a href="#cta" style="display:block;background:#FF4300;color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:4px">無料体験を予約する</a>
+    </div>
+  </section>
+
+  <section data-screen-label="SP-トレーナー" style="padding:64px 24px;background:#F7F6F5">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">TRAINERS</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;color:#111">トレーナー紹介</h2>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <sc-for list="{{ trainers }}" as="t" hint-placeholder-count="3">
+        <div style="background:#fff;border-radius:4px;overflow:hidden;display:flex;box-shadow:0 4px 16px rgba(0,0,0,.06)">
+          <img src="{{ t.photo }}" style="width:120px;height:auto;flex-shrink:0;object-fit:cover;display:block" alt="">
+          <div style="padding:18px">
+            <h3 style="margin:0 0 4px;font-size:16px;font-weight:800;color:#111">{{ t.name }}</h3>
+            <p style="margin:0 0 8px;font-size:12px;color:#FF4300;font-weight:700">{{ t.role }}</p>
+            <p style="margin:0;font-size:13px;line-height:1.7;color:#555">{{ t.desc }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="SP-アクセス" style="padding:64px 24px;background:#fff">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">ACCESS</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;color:#111">アクセス・スケジュール</h2>
+    <div style="height:200px;background:repeating-linear-gradient(45deg,#eee,#eee 12px,#e0e0e0 12px,#e0e0e0 24px);display:flex;align-items:center;justify-content:center;color:#999;font-family:monospace;font-size:12px;margin-bottom:20px">MAP</div>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:800;color:#111">kick knock 渋谷店</p>
+    <p style="margin:0 0 20px;font-size:14px;color:#555;line-height:1.7">東京都渋谷区〇〇1-2-3 〇〇ビル2F<br>渋谷駅より徒歩5分</p>
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <tr style="border-top:1px solid #eee"><td style="padding:12px 0;color:#111;font-weight:700">平日</td><td style="padding:12px 0;color:#555;text-align:right">10:00 - 23:00</td></tr>
+      <tr style="border-top:1px solid #eee"><td style="padding:12px 0;color:#111;font-weight:700">土日祝</td><td style="padding:12px 0;color:#555;text-align:right">9:00 - 20:00</td></tr>
+    </table>
+  </section>
+
+  <section data-screen-label="SP-FAQ" style="padding:64px 24px;background:#F7F6F5">
+    <p style="margin:0 0 8px;color:#FF4300;font-weight:800;font-size:13px;letter-spacing:.08em">FAQ</p>
+    <h2 style="margin:0 0 32px;font-size:24px;font-weight:900;color:#111">よくある質問</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <details style="background:#fff;border-radius:4px;padding:16px 18px">
+          <summary style="cursor:pointer;font-size:14px;font-weight:800;color:#111;list-style:none;display:flex;justify-content:space-between;gap:12px">{{ f.q }}<span style="color:#FF4300">＋</span></summary>
+          <p style="margin:12px 0 0;font-size:13px;line-height:1.8;color:#555">{{ f.a }}</p>
+        </details>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="cta" data-screen-label="SP-最終CTA" style="position:relative;padding:72px 24px;background:#111;color:#fff;text-align:center;overflow:hidden">
+    <img src="uploads/06-cta-bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.55)"></div>
+    <div style="position:relative">
+      <h2 style="margin:0 0 14px;font-size:26px;font-weight:900;line-height:1.5">まずは無料体験へ。</h2>
+      <p style="margin:0 0 28px;font-size:14px;color:#ccc;line-height:1.8">本気になれる仲間と場所が、ここにあります。</p>
+      <a href="#" style="display:block;background:#FF4300;color:#fff;font-weight:800;font-size:17px;padding:18px;border-radius:4px;margin-bottom:12px">無料体験を予約する →</a>
+      <p style="margin:0;font-size:12px;color:#888">体験当日のご入会でお得な特典あり</p>
+    </div>
+  </section>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:76px;background:#FF4300;display:flex;align-items:center;justify-content:center">
+    <a href="#cta" style="color:#fff;font-weight:800;font-size:16px">無料体験を予約する →</a>
+  </div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPc }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="PC" style="background:#EDEBE8;padding:40px 0 80px;display:flex;justify-content:center">
+<div style="width:1280px;max-width:100%;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.15);position:relative;padding-bottom:0">
+
+  <section style="position:relative;height:680px;overflow:hidden;background:#1a1a1a;display:flex;align-items:center">
+    <img src="uploads/02-fv-pc.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.6) 30%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.05) 100%)"></div>
+    <div style="position:absolute;top:32px;left:64px;color:#fff;font-weight:900;font-size:22px;letter-spacing:.06em">KICK<span style="color:#FF4300">KNOCK</span></div>
+    <div style="position:relative;padding:0 64px;color:#fff;width:640px">
+      <div style="display:inline-block;background:#FF4300;color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:2px;margin-bottom:20px">KICKBOXING GYM</div>
+      <h1 style="margin:0 0 20px;font-size:54px;line-height:1.3;font-weight:900;text-wrap:pretty">趣味以上、<br>プロ未満のあなたへ。</h1>
+      <p style="margin:0 0 32px;font-size:16px;line-height:1.9;color:#ddd;max-width:460px">競技者じゃなくても、本気で強くなりたい人のためのキックボクシングジム。初心者も、経験者も、ここでちょうどいい熱を見つけられます。</p>
+      <a href="#cta" style="display:inline-flex;align-items:center;gap:10px;background:#FF4300;color:#fff;font-weight:800;font-size:17px;padding:18px 32px;border-radius:4px">無料体験を予約する →</a>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-共感" style="padding:96px 64px;background:#111111;color:#fff">
+    <div style="max-width:1152px;margin:0 auto">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em;text-align:center">こんな悩み、ありませんか？</p>
+      <h2 style="margin:0 0 48px;font-size:34px;font-weight:900;line-height:1.5;text-align:center">「本気でやりたい」のに、ちょうどいい場所がない。</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+        <sc-for list="{{ painPoints }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;gap:14px;align-items:flex-start;padding:24px;background:#1c1c1c;border-radius:4px">
+            <div style="width:9px;height:9px;border-radius:50%;background:#FF4300;margin-top:8px;flex-shrink:0"></div>
+            <p style="margin:0;font-size:16px;line-height:1.8;color:#e6e6e6">{{ p }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-理由" style="padding:96px 64px;background:#fff">
+    <div style="max-width:1152px;margin:0 auto">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em;text-align:center">WHY KICK KNOCK</p>
+      <h2 style="margin:0 0 48px;font-size:34px;font-weight:900;color:#111;text-align:center">選ばれる3つの理由</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+        <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+          <div style="border:1px solid #eee;border-radius:4px;overflow:hidden">
+            <img src="{{ r.photo }}" style="width:100%;height:200px;object-fit:cover;display:block" alt="">
+            <div style="padding:28px">
+              <div style="font-size:36px;font-weight:900;color:#FF4300;line-height:1;margin-bottom:12px">{{ r.n }}</div>
+              <h3 style="margin:0 0 12px;font-size:18px;font-weight:800;color:#111;line-height:1.5">{{ r.title }}</h3>
+              <p style="margin:0;font-size:14px;line-height:1.9;color:#555">{{ r.desc }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-会員タイプ" style="padding:96px 64px;background:#F7F6F5">
+    <div style="max-width:1152px;margin:0 auto">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em;text-align:center">MEMBERS</p>
+      <h2 style="margin:0 0 48px;font-size:34px;font-weight:900;color:#111;text-align:center">こんな方が通っています</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+        <sc-for list="{{ memberTypes }}" as="m" hint-placeholder-count="3">
+          <div style="background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06)">
+            <img src="{{ m.photo }}" style="width:100%;height:180px;object-fit:cover;object-position:{{ m.photoPosition }};display:block" alt="">
+            <div style="padding:24px">
+              <div style="display:inline-block;background:#111;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:2px;margin-bottom:12px">{{ m.tag }}</div>
+              <h3 style="margin:0 0 10px;font-size:17px;font-weight:800;color:#111">{{ m.title }}</h3>
+              <p style="margin:0;font-size:14px;line-height:1.9;color:#555">{{ m.desc }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-体験の流れ" style="padding:96px 64px;background:#111;color:#fff">
+    <div style="max-width:1152px;margin:0 auto">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em;text-align:center">FLOW</p>
+      <h2 style="margin:0 0 48px;font-size:34px;font-weight:900;text-align:center">体験当日の流れ</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+          <div style="padding:24px;background:#1c1c1c;border-radius:4px">
+            <div style="font-size:26px;font-weight:900;color:#FF4300;margin-bottom:10px">{{ s.n }}</div>
+            <h3 style="margin:0 0 8px;font-size:16px;font-weight:800">{{ s.title }}</h3>
+            <p style="margin:0;font-size:13px;line-height:1.8;color:#bbb">{{ s.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing-pc" data-screen-label="PC-料金" style="padding:96px 64px;background:#fff">
+    <div style="max-width:760px;margin:0 auto;text-align:center">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em">PRICE</p>
+      <h2 style="margin:0 0 40px;font-size:34px;font-weight:900;color:#111">料金プラン</h2>
+      <div style="border:2px solid #111;border-radius:4px;padding:48px">
+        <p style="margin:0 0 14px;font-size:15px;font-weight:800;color:#111">月額会員（通い放題）</p>
+        <p style="margin:0 0 6px"><span style="font-size:56px;font-weight:900;color:#FF4300">¥15,000</span><span style="font-size:15px;color:#111;font-weight:700"> / 月（税込）</span></p>
+        <p style="margin:0 0 28px;font-size:13px;color:#888">回数制限なし・レンタルウェア＆グローブ無料</p>
+        <div style="height:1px;background:#eee;margin:0 0 28px"></div>
+        <ul style="list-style:none;margin:0 auto 32px;padding:0;text-align:left;display:inline-flex;flex-direction:column;gap:12px">
+          <li style="font-size:15px;color:#333;display:flex;gap:8px"><span style="color:#FF4300;font-weight:900">✓</span>営業時間内いつでも通い放題</li>
+          <li style="font-size:15px;color:#333;display:flex;gap:8px"><span style="color:#FF4300;font-weight:900">✓</span>レベル別クラス受講OK</li>
+          <li style="font-size:15px;color:#333;display:flex;gap:8px"><span style="color:#FF4300;font-weight:900">✓</span>ウェア・グローブ無料レンタル</li>
+        </ul>
+        <a href="#cta" style="display:inline-block;background:#FF4300;color:#fff;font-weight:800;font-size:17px;padding:18px 48px;border-radius:4px">無料体験を予約する</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-トレーナー" style="padding:96px 64px;background:#F7F6F5">
+    <div style="max-width:1152px;margin:0 auto">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em;text-align:center">TRAINERS</p>
+      <h2 style="margin:0 0 48px;font-size:34px;font-weight:900;color:#111;text-align:center">トレーナー紹介</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+        <sc-for list="{{ trainers }}" as="t" hint-placeholder-count="3">
+          <div style="background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06)">
+            <img src="{{ t.photo }}" style="width:100%;height:220px;object-fit:cover;display:block" alt="">
+            <div style="padding:24px">
+              <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:#111">{{ t.name }}</h3>
+              <p style="margin:0 0 10px;font-size:12px;color:#FF4300;font-weight:700">{{ t.role }}</p>
+              <p style="margin:0;font-size:14px;line-height:1.8;color:#555">{{ t.desc }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-アクセス" style="padding:96px 64px;background:#fff">
+    <div style="max-width:1152px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+      <div>
+        <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em">ACCESS</p>
+        <h2 style="margin:0 0 24px;font-size:34px;font-weight:900;color:#111">アクセス・スケジュール</h2>
+        <p style="margin:0 0 4px;font-size:16px;font-weight:800;color:#111">kick knock 渋谷店</p>
+        <p style="margin:0 0 24px;font-size:15px;color:#555;line-height:1.8">東京都渋谷区〇〇1-2-3 〇〇ビル2F<br>渋谷駅より徒歩5分</p>
+        <table style="width:100%;border-collapse:collapse;font-size:15px">
+          <tr style="border-top:1px solid #eee"><td style="padding:14px 0;color:#111;font-weight:700">平日</td><td style="padding:14px 0;color:#555;text-align:right">10:00 - 23:00</td></tr>
+          <tr style="border-top:1px solid #eee"><td style="padding:14px 0;color:#111;font-weight:700">土日祝</td><td style="padding:14px 0;color:#555;text-align:right">9:00 - 20:00</td></tr>
+        </table>
+      </div>
+      <div style="height:320px;background:repeating-linear-gradient(45deg,#eee,#eee 12px,#e0e0e0 12px,#e0e0e0 24px);display:flex;align-items:center;justify-content:center;color:#999;font-family:monospace;font-size:12px">MAP</div>
+    </div>
+  </section>
+
+  <section data-screen-label="PC-FAQ" style="padding:96px 64px;background:#F7F6F5">
+    <div style="max-width:800px;margin:0 auto">
+      <p style="margin:0 0 10px;color:#FF4300;font-weight:800;font-size:14px;letter-spacing:.08em;text-align:center">FAQ</p>
+      <h2 style="margin:0 0 40px;font-size:34px;font-weight:900;color:#111;text-align:center">よくある質問</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+          <details style="background:#fff;border-radius:4px;padding:20px 24px">
+            <summary style="cursor:pointer;font-size:15px;font-weight:800;color:#111;list-style:none;display:flex;justify-content:space-between;gap:16px">{{ f.q }}<span style="color:#FF4300">＋</span></summary>
+            <p style="margin:14px 0 0;font-size:14px;line-height:1.9;color:#555">{{ f.a }}</p>
+          </details>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" data-screen-label="PC-最終CTA" style="position:relative;padding:100px 64px;background:#111;color:#fff;text-align:center;overflow:hidden">
+    <img src="uploads/06-cta-bg.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.55)"></div>
+    <div style="position:relative">
+      <h2 style="margin:0 0 16px;font-size:38px;font-weight:900;line-height:1.5">まずは無料体験へ。</h2>
+      <p style="margin:0 0 32px;font-size:16px;color:#ccc;line-height:1.8">本気になれる仲間と場所が、ここにあります。</p>
+      <a href="#" style="display:inline-block;background:#FF4300;color:#fff;font-weight:800;font-size:18px;padding:18px 56px;border-radius:4px;margin-bottom:14px">無料体験を予約する →</a>
+      <p style="margin:0;font-size:13px;color:#888">体験当日のご入会でお得な特典あり</p>
+    </div>
+  </section>
+
+  <div style="position:fixed;right:32px;bottom:32px;z-index:50">
+    <a href="#cta" style="display:flex;align-items:center;gap:8px;background:#FF4300;color:#fff;font-weight:800;font-size:15px;padding:16px 24px;border-radius:100px;box-shadow:0 8px 24px rgba(255,67,0,.4)">無料体験を予約する →</a>
+  </div>
+</div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'sp' };
+
+  painPoints = [
+    '筋トレやランニングだけでは物足りない',
+    '格闘技経験者に混ざると気が引ける',
+    '本気でやりたいのに、教室感の強いジムしかない',
+    '仕事や家庭と両立できる通いやすさが欲しい'
+  ];
+
+  reasons = [
+    { n: '01', title: '初心者〜本気層まで対応するレベル別クラス', desc: '未経験者向けの基礎クラスから、本格的なミット打ち・スパーリングまで。自分のレベルに合わせて無理なくステップアップできます。', photo: 'uploads/03-1-lesson.png' },
+    { n: '02', title: '元競技者による本物の指導', desc: '現役・元競技者のトレーナーが、フォームや戦略まで丁寧に指導。「趣味だから」で終わらせない、本気の技術が身につきます。', photo: 'uploads/03-2-coaching.png' },
+    { n: '03', title: '月謝制・通い放題で無理なく続けられる', desc: '回数制限なしの通い放題。スケジュールに合わせて好きな時間に通え、忙しい人でも継続しやすい仕組みです。', photo: 'uploads/03-3-interior.png' }
+  ];
+
+  memberTypes = [
+    { tag: 'シェイプアップ', title: '運動不足を楽しく解消', desc: '汗を流しながら続けられると、20〜30代の女性に人気。ミット打ちで日々のストレスも解消できます。', photo: 'uploads/04-1-member-women.png', photoPosition: 'center' },
+    { tag: '本気で強くなりたい', title: '中間層向けの本格クラス', desc: '競技者ではないけれど、本気で技術を磨きたい人向け。スパーリングまで対応する実践的なクラスです。', photo: 'uploads/04-2-member-men.png', photoPosition: 'center' },
+    { tag: '護身・初心者', title: '未経験から安心して開始', desc: '基礎からじっくり教えるので、格闘技未経験でも安心。護身術としても実用的な技術が身につきます。', photo: 'uploads/04-3-member-senior.png', photoPosition: 'center 20%' }
+  ];
+
+  steps = [
+    { n: '01', title: '来店日時を予約', desc: 'フォームから希望の日時を選んで送信するだけ。' },
+    { n: '02', title: '受付・カウンセリング', desc: '目的や体力レベルをヒアリングします。' },
+    { n: '03', title: 'ウェア・グローブ準備', desc: '必要な道具は無料でレンタルできます。' },
+    { n: '04', title: 'ウォームアップ', desc: 'ケガ防止のための軽い運動から開始。' },
+    { n: '05', title: 'ミット打ち体験', desc: 'トレーナーと一緒に実際に体を動かします。' },
+    { n: '06', title: '今後のプラン相談', desc: '無理な勧誘はなく、希望に応じてご案内。' }
+  ];
+
+  trainers = [
+    { name: '佐藤 健', role: 'ヘッドトレーナー / 元プロキックボクサー', desc: '技術指導はもちろん、続けるための身体づくりまで丁寧にサポートします。', photo: 'uploads/05-1-trainer-a.png' },
+    { name: '田中 亮', role: 'トレーナー / 元アマチュア日本代表', desc: '初心者への指導が得意。楽しく続けられる雰囲気づくりを大切にしています。', photo: 'uploads/05-2-trainer-b-ebfc34dc.png' },
+    { name: '鈴木 美咲', role: 'トレーナー / 女性クラス担当', desc: '女性・シニア層にもわかりやすい指導で、シェイプアップ目的の方に人気です。', photo: 'uploads/05-3-trainer-c.png' }
+  ];
+
+  faqs = [
+    { q: 'キックボクシング未経験でも大丈夫ですか？', a: 'はい、大丈夫です。会員の多くが未経験からスタートしており、基礎から丁寧に指導します。' },
+    { q: '女性一人でも通えますか？', a: '女性会員も多数在籍しています。威圧的な雰囲気はなく、安心して通っていただけます。' },
+    { q: '持ち物は何が必要ですか？', a: '運動できる服装と飲み物のみでOKです。ウェア・グローブは無料でレンタルできます。' },
+    { q: '何歳まで通えますか？', a: '年齢制限はありません。40代以上の会員も多く通われています。' },
+    { q: '体験は本当に無料ですか？', a: 'はい、体験見学は無料です。当日ご入会の場合はお得な特典もご案内しています。' }
+  ];
+
+  renderVals() {
+    const isSp = this.state.view === 'sp';
+    const base = { padding: '14px 28px', borderRadius: '3px', fontWeight: 800, fontSize: '14px', border: 'none', cursor: 'pointer' };
+    const on = { ...base, background: '#FF4300', color: '#fff' };
+    const off = { ...base, background: 'transparent', color: '#aaa' };
+    return {
+      isSp,
+      isPc: !isSp,
+      setSp: () => this.setState({ view: 'sp' }),
+      setPc: () => this.setState({ view: 'pc' }),
+      spBtnStyle: isSp ? on : off,
+      pcBtnStyle: !isSp ? on : off,
+      painPoints: this.painPoints,
+      reasons: this.reasons,
+      memberTypes: this.memberTypes,
+      steps: this.steps,
+      trainers: this.trainers,
+      faqs: this.faqs
+    };
+  }
+}
+</script>
+</body>
+</html>
