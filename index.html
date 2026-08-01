@@ -573,15 +573,14 @@
     .section-access { background: #fff; }
     .access-map {
       height: 200px;
-      background: repeating-linear-gradient(45deg, #eee, #eee 12px, #e0e0e0 12px, #e0e0e0 24px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #999;
-      font-size: 12px;
-      font-family: monospace;
       margin-bottom: 20px;
       border-radius: 4px;
+      overflow: hidden;
+    }
+    .access-map iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .access-name {
       margin: 0 0 4px;
@@ -616,6 +615,8 @@
       .access-map {
         height: 320px;
         margin-bottom: 0;
+        border-radius: 4px;
+        overflow: hidden;
       }
       .access-name { font-size: 16px; }
       .access-address { font-size: 15px; line-height: 1.8; }
@@ -1097,9 +1098,9 @@
         <h2 class="section-title">トレーナー紹介</h2>
         <div class="trainers-grid">
           <div class="trainer-card">
-            <img src="images/05-1-trainer-a.webp" alt="佐藤 健">
+            <img src="images/05-1-trainer-a.webp" alt="佐藤 拳">
             <div class="trainer-body">
-              <h3>佐藤 健</h3>
+              <h3>佐藤 拳</h3>
               <p class="trainer-role">ヘッドトレーナー / 元プロキックボクサー</p>
               <p>技術指導はもちろん、続けるための身体づくりまで丁寧にサポートします。</p>
             </div>
@@ -1137,7 +1138,9 @@
             <tr><td>土日祝</td><td>9:00 - 20:00</td></tr>
           </table>
         </div>
-        <div class="access-map">MAP</div>
+        <div class="access-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.828870084387!2d139.69979577711982!3d35.656587672595116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bec11b6844f%3A0xe34a5e8a2da23a67!2sShibuya%20Sakura%20Stage!5e0!3m2!1sja!2sjp!4v1785592375664!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
       </div>
     </section>
 
